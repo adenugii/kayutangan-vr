@@ -11,4 +11,4 @@
 
 body.vr-active .tour-ui,body.vr-active .location-info-card,body.vr-active .vr-notice{visibility:hidden}.vr-active #vr-scene{z-index:15}.vr-active .landing-screen{z-index:0}
 
-body.tour-active #tour-ui,body.tour-active #info-modal,body.tour-active #vr-notice,body.tour-active #quiz-modal{display:none!important;visibility:hidden!important}
+body.vr-active #tour-ui,body.vr-active #info-modal,body.vr-active #vr-notice,body.vr-active #quiz-modal{display:none!important;visibility:hidden!important}

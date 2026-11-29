@@ -21,7 +21,6 @@ function startTour() {
   $("tour-ui").classList.remove("is-hidden");
   $("info-modal").classList.remove("is-hidden");
   $("vr-notice").classList.toggle("is-hidden", selectedMode !== "vr");
-  document.body.classList.add("tour-active");
   document.body.classList.toggle("vr-active", selectedMode === "vr");
   const scene = $("vr-scene");
   const inVR = selectedMode === "vr";
@@ -185,7 +184,7 @@ function openQuiz() {
   $("location-drawer").classList.add("is-hidden");
   $("vr-hud").setAttribute("visible", false);
   $("vr-score-panel").setAttribute("visible", false);
-  $("vr-quiz-panel").setAttribute("visible", selectedMode === "vr");
+  $("vr-quiz-panel").setAttribute("visible", false);
   $("quiz-container").classList.remove("is-hidden");
   $("score-container").classList.add("is-hidden");
   $("quiz-modal").classList.toggle("is-hidden", selectedMode === "vr");
@@ -251,7 +250,7 @@ function showFinalScore() {
   $("score-text").textContent = `Skor ${pct} / 100`;
   $("score-title").textContent = pct >= 80 ? "Pemandu Kayutangan" : pct >= 60 ? "Penjelajah Heritage" : "Terus jelajahi Kayutangan!";
   $("vr-quiz-panel").setAttribute("visible", false);
-  $("vr-score-panel").setAttribute("visible", selectedMode === "vr");
+  $("vr-score-panel").setAttribute("visible", false);
   $("vr-score-title").setAttribute("value", `Skor ${pct}/100 · ${$("score-title").textContent}`);
   if (selectedMode === "vr") $("quiz-modal").classList.add("is-hidden");
 }
@@ -259,7 +258,7 @@ function restartTour() {
   $("quiz-modal").classList.add("is-hidden");
   $("vr-quiz-panel").setAttribute("visible", false);
   $("vr-score-panel").setAttribute("visible", false);
-  $("vr-hud").setAttribute("visible", selectedMode === "vr");
+  $("vr-hud").setAttribute("visible", false);
   loadLocation(0);
 }
 function exitTour() {
@@ -272,7 +271,7 @@ function exitTour() {
   $("vr-hud").setAttribute("visible", false);
   $("vr-quiz-panel").setAttribute("visible", false);
   $("vr-score-panel").setAttribute("visible", false);
-  document.body.classList.remove("vr-active", "tour-active");
+  document.body.classList.remove("vr-active");
   $("landing-screen").classList.remove("is-hidden");
   const scene = $("vr-scene");
   if (scene.exitVR && scene.is("vr-mode")) scene.exitVR();

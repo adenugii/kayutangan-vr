@@ -2,28 +2,26 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f4eee4" />
     <title>Kayutangan 360 - Virtual Heritage Tour</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
-        rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-    </head>
-    <body>
+  </head>
+  <body>
+    <!-- ================= LANDING ================= -->
     <main id="landing-screen" class="landing-screen">
       <div class="landing-content">
-        <div class="eyebrow">
-          <span class="eyebrow-line"></span> MALANG &#183; EAST JAVA
-        </div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> MALANG &#183; EAST JAVA</div>
         <h1>Kayutangan <em>360</em></h1>
         <p class="landing-copy">
-            Menyusuri cerita, arsitektur, dan kehidupan Kampung Heritage
-            Kayutangan melalui pengalaman virtual.
+          Menyusuri cerita, arsitektur, dan kehidupan Kampung Heritage Kayutangan melalui pengalaman virtual.
         </p>
         <div class="mode-picker" aria-label="Pilih mode tampilan">
           <button id="btn-mode-normal" class="mode-option is-active" type="button" aria-pressed="true" onclick="selectMode('normal')">
@@ -32,130 +30,99 @@
           </button>
           <button id="btn-mode-vr" class="mode-option" type="button" aria-pressed="false" onclick="selectMode('vr')">
             <span class="mode-icon" aria-hidden="true">VR</span>
-            <span><strong>VR Cardboard</strong><small>Gunakan headset VR</small></span>
+            <span><strong>VR Cardboard</strong><small>Tatap tombol untuk memilih</small></span>
           </button>
         </div>
-        <button
-          class="button button-primary button-start"
-          type="button"
-          onclick="startTour()"
-        >
+        <button class="button button-primary button-start" type="button" onclick="startTour()">
           Mulai Tour <span aria-hidden="true">&#8599;</span>
         </button>
-        <p class="compat-note">
-          Disarankan menggunakan Chrome Android untuk mode Cardboard.
-        </p>
+        <p class="compat-note">Disarankan menggunakan Chrome Android untuk mode Cardboard.</p>
       </div>
       <div class="landing-side-note">A VIRTUAL HERITAGE EXPERIENCE</div>
     </main>
-    <section
-      id="tour-ui"
-      class="tour-ui is-hidden"
-      aria-label="Kontrol virtual tour"
-    >
+
+    <!-- ================= UI MODE LAYAR BIASA ================= -->
+    <section id="tour-ui" class="tour-ui is-hidden" aria-label="Kontrol virtual tour">
       <header class="tour-topbar">
-        <a
-          class="brand-mark"
-          href="#"
-          onclick="
-            exitTour();
-            return false;
-          "
-          >K<span>360</span></a
-        >
+        <a class="brand-mark" href="#" onclick="exitTour(); return false;">K<span>360</span></a>
         <div class="location-heading">
-          <span id="location-counter">01 / 07</span
-          ><strong id="location-name">Gerbang Kampung</strong>
+          <span id="location-counter">01 / 08</span><strong id="location-name">Gerbang Kampung</strong>
         </div>
-        <button
-          class="button button-light button-exit"
-          type="button"
-          onclick="exitTour()"
-        >
-          Keluar <span aria-hidden="true">&#215;</span>
-        </button>
+        <div class="topbar-actions">
+          <button id="btn-info-toggle" class="icon-chip" type="button" onclick="toggleInfoCard()" aria-label="Tampilkan cerita lokasi">i</button>
+          <button class="button button-light button-exit" type="button" onclick="exitTour()">
+            Keluar <span aria-hidden="true">&#215;</span>
+          </button>
+        </div>
       </header>
-      <div class="tour-center-controls"><div class="pov-controls"><button id="btn-interior" class="button button-light is-hidden" type="button" onclick="nextInteriorView()">Lihat POV dalam</button><button id="btn-main-view" class="button button-cream is-hidden" type="button" onclick="returnMainView()">Kembali ke panorama utama</button></div></div>
+
+      <div class="tour-center-controls">
+        <div class="pov-controls">
+          <button id="btn-interior" class="button button-light is-hidden" type="button" onclick="nextInteriorView()">Lihat POV dalam</button>
+          <button id="btn-main-view" class="button button-cream is-hidden" type="button" onclick="returnMainView()">Kembali ke panorama utama</button>
+        </div>
+      </div>
+
       <footer class="tour-bottombar">
-        <button
-          id="btn-prev"
-          class="button button-light"
-          type="button"
-          onclick="prevLocation()"
-        >&#8592; <span>Sebelumnya</span></button
-        ><button
-          class="button button-cream"
-          type="button"
-          onclick="toggleLocationDrawer()"
-        >
-          Jelajahi titik <span aria-hidden="true">&#8964;</span></button
-        ><button
-          id="btn-next"
-          class="button button-primary"
-          type="button"
-          onclick="nextLocation()"
-        >
-          <span>Berikutnya</span> &#8594;</button>
+        <button id="btn-prev" class="nav-arrow nav-arrow--prev" type="button" onclick="prevLocation()" aria-label="Lokasi sebelumnya">
+          <!-- =========================================================
+               FOTO PANAH "SEBELUMNYA" (mode layar biasa)
+               Ganti file: assets/ui/panah-sebelumnya.png
+               (PNG persegi, latar transparan, mis. 512x512 px)
+               Cukup timpa file dengan nama yang sama, kode tidak perlu diubah.
+               ========================================================= -->
+          <img class="nav-arrow-img" src="assets/ui/panah-sebelumnya.png" alt="" />
+          <span class="nav-arrow-text"><small>Sebelumnya</small><strong id="prev-name">-</strong></span>
+        </button>
+
+        <button class="button button-cream nav-explore" type="button" onclick="toggleLocationDrawer()">
+          Jelajahi titik <span aria-hidden="true">&#8964;</span>
+        </button>
+
+        <button id="btn-next" class="nav-arrow nav-arrow--next" type="button" onclick="nextLocation()" aria-label="Lokasi berikutnya">
+          <span class="nav-arrow-text"><small id="next-kicker">Berikutnya</small><strong id="next-name">-</strong></span>
+          <!-- =========================================================
+               FOTO PANAH "BERIKUTNYA" (mode layar biasa)
+               Ganti file: assets/ui/panah-berikutnya.png
+               ========================================================= -->
+          <img class="nav-arrow-img" src="assets/ui/panah-berikutnya.png" alt="" />
+        </button>
       </footer>
+
       <aside id="location-drawer" class="location-drawer is-hidden">
         <div class="drawer-heading">
           <div>
             <span class="eyebrow">VIRTUAL TOUR</span>
             <h2>Jelajahi lokasi</h2>
           </div>
-          <button
-            class="icon-button"
-            onclick="toggleLocationDrawer()"
-            aria-label="Tutup daftar lokasi">&#215;</button>
+          <button class="icon-button" onclick="toggleLocationDrawer()" aria-label="Tutup daftar lokasi">&#215;</button>
         </div>
         <div id="location-list" class="location-list"></div>
       </aside>
     </section>
-    <section
-      id="info-modal"
-      class="location-info-card is-hidden"
-      role="dialog"
-      aria-labelledby="info-title"
-    >
+
+    <section id="info-modal" class="location-info-card is-hidden" role="dialog" aria-labelledby="info-title">
       <article class="content-card">
+        <button class="icon-button card-close" type="button" onclick="toggleInfoCard(false)" aria-label="Sembunyikan cerita">&#215;</button>
         <div class="card-kicker">CERITA KAYUTANGAN</div>
-<h2 id="info-title">Gerbang Kampung</h2>
+        <h2 id="info-title">Gerbang Kampung</h2>
         <p id="info-desc"></p>
         <div class="card-actions">
-          <button
-            id="btn-audio"
-            class="button button-primary"
-            type="button"
-            onclick="toggleAudio()"
-          >
-            &#9654; Putar narasi</button
+          <button id="btn-audio" class="button button-primary" type="button" onclick="toggleAudio()">&#9654; Putar narasi</button
           ><span id="audio-status" class="audio-status">Narasi opsional</span>
         </div>
       </article>
     </section>
-    <section
-      id="quiz-modal"
-      class="modal-backdrop is-hidden"
-      role="dialog"
-      aria-labelledby="quiz-progress"
-    >
+
+    <section id="quiz-modal" class="modal-backdrop is-hidden" role="dialog" aria-labelledby="quiz-progress">
       <article class="content-card quiz-card" id="quiz-container">
         <div class="card-kicker">UJI PENGETAHUANMU</div>
-        <div class="quiz-progress-row">
-          <span id="quiz-progress">SOAL 1 / 5</span
-          ><span id="quiz-progress-count">20%</span>
-        </div>
+        <div class="quiz-progress-row"><span id="quiz-progress">SOAL 1 / 5</span><span id="quiz-progress-count">20%</span></div>
         <div class="progress-track"><span id="quiz-progress-bar"></span></div>
         <h2 id="quiz-question">Pertanyaan</h2>
         <div id="quiz-options" class="quiz-options"></div>
         <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
-        <button
-          id="quiz-next"
-          class="button button-primary quiz-next is-hidden"
-          type="button"
-          onclick="advanceQuiz()"
-        >
-          Lanjut &#8594;</button>
+        <button id="quiz-next" class="button button-primary quiz-next is-hidden" type="button" onclick="advanceQuiz()">Lanjut &#8594;</button>
       </article>
       <article class="content-card score-card is-hidden" id="score-container">
         <div class="score-symbol">&#x2726;</div>
@@ -164,77 +131,68 @@
         <p id="score-text" class="score-number">Skor 0 / 100</p>
         <p id="score-title" class="score-title">Penjelajah Heritage</p>
         <div class="score-actions">
-          <button
-            class="button button-primary"
-            type="button"
-            onclick="restartTour()"
-          >
-            Ulangi tour</button
-          ><button
-            class="button button-outline"
-            type="button"
-            onclick="exitTour()"
-          >
-            Menu utama
-          </button>
+          <button class="button button-primary" type="button" onclick="restartTour()">Ulangi tour</button
+          ><button class="button button-outline" type="button" onclick="exitTour()">Menu utama</button>
         </div>
       </article>
     </section>
-    <div id="vr-notice" class="vr-notice is-hidden">
-      Arahkan reticle ke tombol selama 1,1 detik untuk memilih.
-    </div>
-    <a-scene
-      id="vr-scene"
-      vr-mode-ui="enabled: false"
-      loading-screen="enabled: false"
-      renderer="colorManagement: true"
-      ><a-assets>
-        <img id="vr-card-surface" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320' viewBox='0 0 640 320'%3E%3Crect x='5' y='5' width='630' height='310' rx='34' fill='%23f4eee4' stroke='%23d7c4aa' stroke-width='8'/%3E%3C/svg%3E" />
-        <img id="vr-button-surface" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320' viewBox='0 0 640 320'%3E%3Crect x='5' y='5' width='630' height='310' rx='64' fill='%2380583d' stroke='%23c7a27d' stroke-width='8'/%3E%3C/svg%3E" />
-      </a-assets><a-sky id="sky-bg" color="#cbb89e" rotation="0 -90 0"></a-sky
-      ><a-entity id="scene-hotspots"></a-entity
-      ><a-entity id="scene-portals"></a-entity
-      ><a-entity id="rig" position="0 1.6 0"
-        ><a-camera id="tour-camera" look-controls="magicWindowTrackingEnabled: true" wasd-controls-enabled="false">
-  <a-cursor id="gaze-cursor" position="0 0 -1" visible="false" fuse="true" fuse-timeout="1100" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner: 0.018; radiusOuter: 0.026; thetaLength: 0" material="color: #f0d6b1; shader: flat" animation__progress="property: geometry.thetaLength; from: 0; to: 360; dur: 1100; startEvents: fusing; easing: linear" animation__reset="property: geometry.thetaLength; from: 360; to: 0; dur: 120; startEvents: mouseleave, click; easing: easeOutQuad"></a-cursor>
-</a-camera>
-  <a-entity id="vr-hud" visible="false">
-    <a-entity position="0 0.64 -1.8">
-      <a-plane width="1.85" height="0.38" material="shader: flat; src: #vr-card-surface; transparent: true"></a-plane>
-      <a-text id="vr-location-label" value="01 / 07  Gerbang Kampung" align="center" position="0 0 0.012" width="1.75" color="#493326" wrap-count="32"></a-text>
-    </a-entity>
-    <a-entity id="vr-info-card" visible="false" position="0 0.04 -1.8">
-      <a-plane width="1.94" height="0.82" material="shader: flat; src: #vr-card-surface; transparent: true"></a-plane>
-      <a-text id="vr-info-title" value="Cerita Kayutangan" align="left" position="-0.84 0.29 0.015" width="1.8" color="#80583d" wrap-count="30"></a-text>
-      <a-text id="vr-info-description" value="" align="left" baseline="top" position="-0.84 0.13 0.015" width="1.8" color="#33271f" wrap-count="42"></a-text>
-    </a-entity>
-    <a-entity id="vr-location-menu" visible="false" position="0 0.02 -1.8"></a-entity>
-    <a-entity class="clickable vr-gaze-button vr-main-control" position="-1.02 -0.42 -1.8" gaze-action="action: prev"><a-plane class="clickable" width="0.58" height="0.4" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="‹  Prev" align="center" position="0 0 0.012" width="0.54" color="#fff7ec" wrap-count="14"></a-text></a-entity>
-    <a-entity class="clickable vr-gaze-button vr-main-control" position="-0.34 -0.42 -1.8" gaze-action="action: info"><a-plane class="clickable" width="0.58" height="0.4" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="i  Info" align="center" position="0 0 0.012" width="0.54" color="#fff7ec"></a-text></a-entity>
-    <a-entity class="clickable vr-gaze-button vr-main-control" position="0.34 -0.42 -1.8" gaze-action="action: locations"><a-plane class="clickable" width="0.58" height="0.4" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="◎  Titik" align="center" position="0 0 0.012" width="0.54" color="#fff7ec"></a-text></a-entity>
-    <a-entity class="clickable vr-gaze-button vr-main-control" position="1.02 -0.42 -1.8" gaze-action="action: next"><a-plane class="clickable" width="0.58" height="0.4" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="Lanjut  ›" align="center" position="0 0 0.012" width="0.58" color="#fff7ec"></a-text></a-entity>
-    <a-entity class="clickable vr-gaze-button" position="-0.6 -0.91 -1.8" gaze-action="action: audio"><a-plane class="clickable" width="0.78" height="0.36" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text id="vr-audio-label" value="♫  Audio" align="center" position="0 0 0.012" width="0.72" color="#fff7ec"></a-text></a-entity>
-    <a-entity id="vr-btn-pov" class="clickable vr-gaze-button" visible="false" position="0 -0.91 -1.8" gaze-action="action: pov"><a-plane class="clickable" width="0.78" height="0.36" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="POV dalam" align="center" position="0 0 0.012" width="0.72" color="#fff7ec"></a-text></a-entity>
-    <a-entity id="vr-btn-main-view" class="clickable vr-gaze-button" visible="false" position="0 -0.91 -1.8" gaze-action="action: main-view"><a-plane class="clickable" width="0.78" height="0.36" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="Kembali" align="center" position="0 0 0.012" width="0.72" color="#fff7ec"></a-text></a-entity>
-    <a-entity class="clickable vr-gaze-button" position="0.6 -0.91 -1.8" gaze-action="action: exit"><a-plane class="clickable" width="0.78" height="0.36" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="Keluar  ×" align="center" position="0 0 0.012" width="0.72" color="#fff7ec"></a-text></a-entity>
-  </a-entity>
-  <a-entity id="vr-quiz-panel" visible="false" position="0 0 -1.8">
-    <a-plane width="2.12" height="1.92" material="shader: flat; src: #vr-card-surface; transparent: true"></a-plane>
-    <a-text value="CERITA KAYUTANGAN · KUIS" align="center" position="0 0.77 0.015" width="1.9" color="#80583d"></a-text>
-    <a-text id="vr-quiz-question" value="" align="center" position="0 0.57 0.015" width="1.94" color="#33271f" wrap-count="36"></a-text>
-    <a-text id="vr-quiz-feedback" value="" align="center" position="0 -0.57 0.015" width="1.9" color="#80583d" wrap-count="32"></a-text>
-    <a-entity id="vr-quiz-options"></a-entity>
-    <a-entity id="vr-quiz-next" class="clickable vr-gaze-button" visible="false" position="0 -0.78 0" gaze-action="action: quiz-next"><a-plane class="clickable" width="0.92" height="0.34" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="Lanjut  ›" align="center" position="0 0 0.012" width="0.86" color="#fff7ec"></a-text></a-entity>
-  </a-entity>
-  <a-entity id="vr-score-panel" visible="false" position="0 0 -1.8">
-    <a-plane width="1.95" height="1.16" material="shader: flat; src: #vr-card-surface; transparent: true"></a-plane>
-    <a-text value="PERJALANAN SELESAI" align="center" position="0 0.37 0.015" width="1.8" color="#80583d"></a-text>
-    <a-text id="vr-score-title" value="Tur selesai" align="center" position="0 0.12 0.015" width="1.82" color="#33271f" wrap-count="30"></a-text>
-    <a-entity class="clickable vr-gaze-button" position="-0.48 -0.32 0" gaze-action="action: restart"><a-plane class="clickable" width="0.82" height="0.36" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="Ulangi" align="center" position="0 0 0.012" width="0.76" color="#fff7ec"></a-text></a-entity>
-    <a-entity class="clickable vr-gaze-button" position="0.48 -0.32 0" gaze-action="action: exit"><a-plane class="clickable" width="0.82" height="0.36" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="Menu utama" align="center" position="0 0 0.012" width="0.76" color="#fff7ec" wrap-count="16"></a-text></a-entity>
-  </a-entity>
-</a-entity>
-    ></a-scene>
+
+    <div id="vr-notice" class="vr-notice is-hidden">Tatap tombol sampai garis di bawahnya penuh untuk memilih.</div>
+
+    <!-- ================= SCENE A-FRAME ================= -->
+    <a-scene id="vr-scene" vr-mode-ui="enabled: false" loading-screen="enabled: false" renderer="colorManagement: true">
+      <a-assets timeout="4000">
+        <!-- =========================================================
+             FOTO PANAH UNTUK MODE VR CARDBOARD
+             Ganti file berikut dengan foto/gambar panah milikmu:
+               - assets/ui/panah-sebelumnya.png  -> tombol kiri (Sebelumnya)
+               - assets/ui/panah-berikutnya.png  -> tombol kanan (Berikutnya)
+             Saran: PNG persegi 512x512 px, latar transparan.
+             Bisa juga panah yang di dalamnya berisi foto lokasi.
+             Kalau nama file diganti, ubah juga atribut src di bawah ini
+             DAN di tombol #btn-prev / #btn-next di atas.
+             ========================================================= -->
+        <img id="img-arrow-prev" src="assets/ui/panah-sebelumnya.png" />
+        <img id="img-arrow-next" src="assets/ui/panah-berikutnya.png" />
+      </a-assets>
+
+      <a-sky id="sky-bg" color="#cbb89e" rotation="0 -90 0"></a-sky>
+      <a-entity id="scene-hotspots"></a-entity>
+      <a-entity id="scene-portals"></a-entity>
+
+      <a-entity id="rig" position="0 1.6 0">
+        <a-camera id="tour-camera" look-controls="magicWindowTrackingEnabled: true" wasd-controls-enabled="false">
+          <!-- Reticle gaze: titik putih + cincin yang terisi selama fuse -->
+          <a-entity
+            id="gaze-cursor"
+            position="0 0 -1"
+            visible="false"
+            cursor="fuse: true; fuseTimeout: 1200"
+            raycaster="objects: .clickable; far: 12; enabled: false"
+            geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02; thetaLength: 360"
+            material="color: #f0d6b1; shader: flat; opacity: 0.95; depthTest: false"
+            animation__progress="property: geometry.thetaLength; from: 1; to: 360; dur: 1200; startEvents: fusing; easing: linear"
+            animation__reset="property: geometry.thetaLength; to: 360; dur: 120; startEvents: mouseleave, click; easing: easeOutQuad"
+            animation__hover="property: scale; to: 1.35 1.35 1.35; dur: 150; startEvents: mouseenter"
+            animation__unhover="property: scale; to: 1 1 1; dur: 150; startEvents: mouseleave"
+          ></a-entity>
+          <a-entity
+            id="gaze-center-dot"
+            position="0 0 -0.99"
+            visible="false"
+            geometry="primitive: circle; radius: 0.005"
+            material="shader: flat; color: #ffffff; depthTest: false"
+          ></a-entity>
+        </a-camera>
+      </a-entity>
+
+      <!-- HUD VR (dock bawah + panah kiri/kanan) dibangun otomatis oleh js/app.js -> buildVRUI().
+           Atur sudut & jarak tombol di js/tour-data.js -> window.TOUR_UI.layout -->
+      <a-entity id="vr-hud" visible="false" hud-follow="mode: dock"></a-entity>
+      <!-- Panel VR (cerita, daftar lokasi, kuis, skor) muncul di depan arah pandang -->
+      <a-entity id="vr-panels" visible="false" hud-follow="mode: static"></a-entity>
+    </a-scene>
+
     <script src="js/tour-data.js"></script>
     <script src="js/components.js"></script>
     <script src="js/app.js"></script>

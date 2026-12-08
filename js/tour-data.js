@@ -132,3 +132,20 @@ window.TOUR_QUIZ = [
     answer: 2,
   },
 ];
+
+/* =========================================================================
+   PENGATURAN UI (terutama mode VR Cardboard / gaze)
+   Sudut dalam derajat: yaw + = kanan, pitch + = atas. Jarak dalam meter.
+   ========================================================================= */
+window.TOUR_UI = {
+  // Lama menatap tombol sampai terpilih (ms). 1000-1500 nyaman untuk Cardboard.
+  fuseTimeout: 1200,
+  layout: {
+    distance: 1.9,      // jarak tombol dari mata
+    dockPitch: -38,     // dock menu (Info, Lokasi, POV, Keluar): menunduk ~30 derajat
+    arrowYaw: 34,       // panah Sebelumnya/Berikutnya: 34 derajat ke kiri/kanan
+    arrowPitch: -9,     // sedikit di bawah garis horizon agar panorama tetap bersih
+    panelDistance: 1.8, // jarak panel cerita/lokasi/kuis
+    followAngle: 50,    // HUD menyusul bila user menoleh lebih dari sudut ini
+  },
+};

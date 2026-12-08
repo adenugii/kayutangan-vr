@@ -188,46 +188,52 @@
       vr-mode-ui="enabled: false"
       loading-screen="enabled: false"
       renderer="colorManagement: true"
-      ><a-sky id="sky-bg" color="#cbb89e" rotation="0 -90 0"></a-sky
+      ><a-assets>
+        <img id="vr-card-surface" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320' viewBox='0 0 640 320'%3E%3Crect x='5' y='5' width='630' height='310' rx='34' fill='%23f4eee4' stroke='%23d7c4aa' stroke-width='8'/%3E%3C/svg%3E" />
+        <img id="vr-button-surface" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='320' viewBox='0 0 640 320'%3E%3Crect x='5' y='5' width='630' height='310' rx='64' fill='%2380583d' stroke='%23c7a27d' stroke-width='8'/%3E%3C/svg%3E" />
+      </a-assets><a-sky id="sky-bg" color="#cbb89e" rotation="0 -90 0"></a-sky
       ><a-entity id="scene-hotspots"></a-entity
       ><a-entity id="scene-portals"></a-entity
       ><a-entity id="rig" position="0 1.6 0"
         ><a-camera id="tour-camera" look-controls="magicWindowTrackingEnabled: true" wasd-controls-enabled="false">
+  <a-cursor id="gaze-cursor" position="0 0 -1" visible="false" fuse="true" fuse-timeout="1100" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner: 0.018; radiusOuter: 0.026; thetaLength: 0" material="color: #f0d6b1; shader: flat" animation__progress="property: geometry.thetaLength; from: 0; to: 360; dur: 1100; startEvents: fusing; easing: linear" animation__reset="property: geometry.thetaLength; from: 360; to: 0; dur: 120; startEvents: mouseleave, click; easing: easeOutQuad"></a-cursor>
+</a-camera>
   <a-entity id="vr-hud" visible="false">
-    <a-entity position="0 0.58 -1.8">
-      <a-plane width="1.7" height="0.34" color="#30241d" material="shader: flat; opacity: 0.86"></a-plane>
-      <a-text id="vr-location-label" value="01 / 08  Gerbang Kampung" align="center" position="0 0 0.012" width="1.62" color="#fff7ec" wrap-count="32"></a-text>
+    <a-entity position="0 0.64 -1.8">
+      <a-plane width="1.85" height="0.38" material="shader: flat; src: #vr-card-surface; transparent: true"></a-plane>
+      <a-text id="vr-location-label" value="01 / 07  Gerbang Kampung" align="center" position="0 0 0.012" width="1.75" color="#493326" wrap-count="32"></a-text>
     </a-entity>
     <a-entity id="vr-info-card" visible="false" position="0 0.04 -1.8">
-      <a-plane width="1.82" height="0.72" color="#30241d" material="shader: flat; opacity: 0.96"></a-plane>
-      <a-text id="vr-info-title" value="Cerita Kayutangan" align="left" position="-0.8 0.25 0.015" width="1.72" color="#e6c69f" wrap-count="30"></a-text>
-      <a-text id="vr-info-description" value="" align="left" baseline="top" position="-0.8 0.1 0.015" width="1.75" color="#fff7ec" wrap-count="48"></a-text>
+      <a-plane width="1.94" height="0.82" material="shader: flat; src: #vr-card-surface; transparent: true"></a-plane>
+      <a-text id="vr-info-title" value="Cerita Kayutangan" align="left" position="-0.84 0.29 0.015" width="1.8" color="#80583d" wrap-count="30"></a-text>
+      <a-text id="vr-info-description" value="" align="left" baseline="top" position="-0.84 0.13 0.015" width="1.8" color="#33271f" wrap-count="42"></a-text>
     </a-entity>
     <a-entity id="vr-location-menu" visible="false" position="0 0.02 -1.8"></a-entity>
-    <a-entity class="clickable vr-gaze-button vr-main-control" position="-0.9 -0.52 -1.8" gaze-action="action: prev"><a-plane class="clickable" width="0.5" height="0.36" color="#76523b" material="shader: flat"></a-plane><a-text value="Prev" align="center" position="0 0 0.012" width="0.46" color="#fff7ec" wrap-count="14"></a-text></a-entity>
-    <a-entity class="clickable vr-gaze-button vr-main-control" position="-0.3 -0.52 -1.8" gaze-action="action: info"><a-plane class="clickable" width="0.5" height="0.36" color="#80583d" material="shader: flat"></a-plane><a-text value="Info" align="center" position="0 0 0.012" width="0.46" color="#fff7ec"></a-text></a-entity>
-    <a-entity class="clickable vr-gaze-button vr-main-control" position="0.3 -0.52 -1.8" gaze-action="action: locations"><a-plane class="clickable" width="0.5" height="0.36" color="#76523b" material="shader: flat"></a-plane><a-text value="Titik" align="center" position="0 0 0.012" width="0.46" color="#fff7ec"></a-text></a-entity>
-    <a-entity class="clickable vr-gaze-button vr-main-control" position="0.9 -0.52 -1.8" gaze-action="action: next"><a-plane class="clickable" width="0.5" height="0.36" color="#80583d" material="shader: flat"></a-plane><a-text value="Lanjut" align="center" position="0 0 0.012" width="0.7" color="#fff7ec"></a-text></a-entity>
-    <a-entity class="clickable vr-gaze-button" position="-0.58 -0.94 -1.8" gaze-action="action: audio"><a-plane class="clickable" width="0.72" height="0.32" color="#4d3a2d" material="shader: flat"></a-plane><a-text id="vr-audio-label" value="Audio" align="center" position="0 0 0.012" width="0.66" color="#fff7ec"></a-text></a-entity>
-    <a-entity id="vr-btn-pov" class="clickable vr-gaze-button" visible="false" position="0 -0.94 -1.8" gaze-action="action: pov"><a-plane class="clickable" width="0.72" height="0.32" color="#4d3a2d" material="shader: flat"></a-plane><a-text value="POV dalam" align="center" position="0 0 0.012" width="0.66" color="#fff7ec"></a-text></a-entity>
-    <a-entity id="vr-btn-main-view" class="clickable vr-gaze-button" visible="false" position="0 -0.94 -1.8" gaze-action="action: main-view"><a-plane class="clickable" width="0.72" height="0.32" color="#4d3a2d" material="shader: flat"></a-plane><a-text value="Kembali" align="center" position="0 0 0.012" width="0.66" color="#fff7ec"></a-text></a-entity>
-    <a-entity class="clickable vr-gaze-button" position="0.58 -0.94 -1.8" gaze-action="action: exit"><a-plane class="clickable" width="0.72" height="0.32" color="#5d3d2c" material="shader: flat"></a-plane><a-text value="Keluar" align="center" position="0 0 0.012" width="0.66" color="#fff7ec"></a-text></a-entity>
+    <a-entity class="clickable vr-gaze-button vr-main-control" position="-1.02 -0.42 -1.8" gaze-action="action: prev"><a-plane class="clickable" width="0.58" height="0.4" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="‹  Prev" align="center" position="0 0 0.012" width="0.54" color="#fff7ec" wrap-count="14"></a-text></a-entity>
+    <a-entity class="clickable vr-gaze-button vr-main-control" position="-0.34 -0.42 -1.8" gaze-action="action: info"><a-plane class="clickable" width="0.58" height="0.4" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="i  Info" align="center" position="0 0 0.012" width="0.54" color="#fff7ec"></a-text></a-entity>
+    <a-entity class="clickable vr-gaze-button vr-main-control" position="0.34 -0.42 -1.8" gaze-action="action: locations"><a-plane class="clickable" width="0.58" height="0.4" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="◎  Titik" align="center" position="0 0 0.012" width="0.54" color="#fff7ec"></a-text></a-entity>
+    <a-entity class="clickable vr-gaze-button vr-main-control" position="1.02 -0.42 -1.8" gaze-action="action: next"><a-plane class="clickable" width="0.58" height="0.4" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="Lanjut  ›" align="center" position="0 0 0.012" width="0.58" color="#fff7ec"></a-text></a-entity>
+    <a-entity class="clickable vr-gaze-button" position="-0.6 -0.91 -1.8" gaze-action="action: audio"><a-plane class="clickable" width="0.78" height="0.36" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text id="vr-audio-label" value="♫  Audio" align="center" position="0 0 0.012" width="0.72" color="#fff7ec"></a-text></a-entity>
+    <a-entity id="vr-btn-pov" class="clickable vr-gaze-button" visible="false" position="0 -0.91 -1.8" gaze-action="action: pov"><a-plane class="clickable" width="0.78" height="0.36" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="POV dalam" align="center" position="0 0 0.012" width="0.72" color="#fff7ec"></a-text></a-entity>
+    <a-entity id="vr-btn-main-view" class="clickable vr-gaze-button" visible="false" position="0 -0.91 -1.8" gaze-action="action: main-view"><a-plane class="clickable" width="0.78" height="0.36" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="Kembali" align="center" position="0 0 0.012" width="0.72" color="#fff7ec"></a-text></a-entity>
+    <a-entity class="clickable vr-gaze-button" position="0.6 -0.91 -1.8" gaze-action="action: exit"><a-plane class="clickable" width="0.78" height="0.36" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="Keluar  ×" align="center" position="0 0 0.012" width="0.72" color="#fff7ec"></a-text></a-entity>
   </a-entity>
   <a-entity id="vr-quiz-panel" visible="false" position="0 0 -1.8">
-    <a-plane width="1.95" height="1.48" color="#30241d" material="shader: flat; opacity: 0.97"></a-plane>
-    <a-text id="vr-quiz-question" value="" align="center" position="0 0.56 0.015" width="1.8" color="#fff7ec" wrap-count="36"></a-text>
-    <a-text id="vr-quiz-feedback" value="" align="center" position="0 -0.43 0.015" width="1.9" color="#e6c69f" wrap-count="32"></a-text>
+    <a-plane width="2.12" height="1.92" material="shader: flat; src: #vr-card-surface; transparent: true"></a-plane>
+    <a-text value="CERITA KAYUTANGAN · KUIS" align="center" position="0 0.77 0.015" width="1.9" color="#80583d"></a-text>
+    <a-text id="vr-quiz-question" value="" align="center" position="0 0.57 0.015" width="1.94" color="#33271f" wrap-count="36"></a-text>
+    <a-text id="vr-quiz-feedback" value="" align="center" position="0 -0.57 0.015" width="1.9" color="#80583d" wrap-count="32"></a-text>
     <a-entity id="vr-quiz-options"></a-entity>
-    <a-entity id="vr-quiz-next" class="clickable vr-gaze-button" visible="false" position="0 -0.62 0" gaze-action="action: quiz-next"><a-plane class="clickable" width="0.78" height="0.3" color="#80583d" material="shader: flat"></a-plane><a-text value="Lanjut" align="center" position="0 0 0.012" width="0.7" color="#fff7ec"></a-text></a-entity>
+    <a-entity id="vr-quiz-next" class="clickable vr-gaze-button" visible="false" position="0 -0.78 0" gaze-action="action: quiz-next"><a-plane class="clickable" width="0.92" height="0.34" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="Lanjut  ›" align="center" position="0 0 0.012" width="0.86" color="#fff7ec"></a-text></a-entity>
   </a-entity>
   <a-entity id="vr-score-panel" visible="false" position="0 0 -1.8">
-    <a-plane width="1.75" height="0.96" color="#30241d" material="shader: flat; opacity: 0.97"></a-plane>
-    <a-text id="vr-score-title" value="Tur selesai" align="center" position="0 0.2 0.015" width="1.7" color="#fff7ec"></a-text>
-    <a-entity class="clickable vr-gaze-button" position="-0.44 -0.26 0" gaze-action="action: restart"><a-plane class="clickable" width="0.72" height="0.3" color="#80583d" material="shader: flat"></a-plane><a-text value="Ulangi" align="center" position="0 0 0.012" width="0.66" color="#fff7ec"></a-text></a-entity>
-    <a-entity class="clickable vr-gaze-button" position="0.44 -0.26 0" gaze-action="action: exit"><a-plane class="clickable" width="0.72" height="0.3" color="#76523b" material="shader: flat"></a-plane><a-text value="Menu utama" align="center" position="0 0 0.012" width="0.66" color="#fff7ec" wrap-count="16"></a-text></a-entity>
+    <a-plane width="1.95" height="1.16" material="shader: flat; src: #vr-card-surface; transparent: true"></a-plane>
+    <a-text value="PERJALANAN SELESAI" align="center" position="0 0.37 0.015" width="1.8" color="#80583d"></a-text>
+    <a-text id="vr-score-title" value="Tur selesai" align="center" position="0 0.12 0.015" width="1.82" color="#33271f" wrap-count="30"></a-text>
+    <a-entity class="clickable vr-gaze-button" position="-0.48 -0.32 0" gaze-action="action: restart"><a-plane class="clickable" width="0.82" height="0.36" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="Ulangi" align="center" position="0 0 0.012" width="0.76" color="#fff7ec"></a-text></a-entity>
+    <a-entity class="clickable vr-gaze-button" position="0.48 -0.32 0" gaze-action="action: exit"><a-plane class="clickable" width="0.82" height="0.36" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="Menu utama" align="center" position="0 0 0.012" width="0.76" color="#fff7ec" wrap-count="16"></a-text></a-entity>
   </a-entity>
-  <a-cursor id="gaze-cursor" position="0 0 -1" visible="false" fuse="true" fuse-timeout="1100" raycaster="objects: .clickable" geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02" material="color: #f0d6b1; shader: flat"></a-cursor>
-</a-camera></a-entity
+</a-entity>
     ></a-scene>
     <script src="js/tour-data.js"></script>
     <script src="js/components.js"></script>

@@ -24,13 +24,21 @@ function startTour() {
   document.body.classList.toggle("vr-active", selectedMode === "vr");
   const scene = $("vr-scene");
   const inVR = selectedMode === "vr";
-  $("gaze-cursor").setAttribute("visible", false);
-  $("vr-hud").setAttribute("visible", false);
+  $("gaze-cursor").setAttribute("visible", inVR);
+  $("vr-hud").setAttribute("visible", inVR);
   $("vr-quiz-panel").setAttribute("visible", false);
   $("vr-score-panel").setAttribute("visible", false);
   scene.setAttribute("vr-mode-ui", `enabled: ${inVR}`);
   loadLocation(0);
-  if (inVR && scene.enterVR) scene.enterVR();
+  if (inVR && scene.enterVR) {
+    scene.addEventListener("enter-vr", () => {
+      requestAnimationFrame(() => {
+        const yaw = $("tour-camera").object3D.rotation.y;
+        $("vr-hud").object3D.rotation.set(0, yaw, 0);
+      });
+    }, { once: true });
+    scene.enterVR();
+  }
 }
 function loadLocation(index) {
   stopAudio();
@@ -56,10 +64,10 @@ function loadLocation(index) {
 }
 function renderLocationList() {
   $("location-list").innerHTML = locations.map((loc, i) => `<button class="location-choice ${i === currentIdx ? "is-current" : ""}" type="button" onclick="goToLocation(${i})"><span>${String(loc.id).padStart(2, "0")}</span><strong>${loc.short}</strong></button>`).join("");
-  $("vr-location-menu").innerHTML = '<a-plane width="2.0" height="1.48" color="#30241d" opacity="0.94" position="0 0 -0.02"></a-plane><a-entity class="clickable vr-gaze-button" position="0.84 0.62 0" gaze-action="action: locations"><a-plane class="clickable" width="0.24" height="0.24" color="#b58b63" material="shader: flat"></a-plane><a-text value="X" align="center" position="0 0 0.012" width="0.2" color="#fff7ec"></a-text></a-entity>' + locations.map((loc, i) => {
-    const x = i % 2 === 0 ? -0.49 : 0.49;
-    const y = 0.48 - Math.floor(i / 2) * 0.32;
-    return `<a-entity class="clickable vr-gaze-button" position="${x} ${y} 0" gaze-action="action: location; value: ${i}"><a-plane class="clickable" width="0.9" height="0.28" color="${i === currentIdx ? "#b58b63" : "#76523b"}" material="shader: flat"></a-plane><a-text value="${String(loc.id).padStart(2, "0")} ${loc.short}" align="center" position="0 0 0.012" width="0.84" color="#fff8ef" wrap-count="20"></a-text></a-entity>`;
+  $("vr-location-menu").innerHTML = '<a-plane width="2.2" height="1.78" material="shader: flat; src: #vr-card-surface; transparent: true" position="0 0 -0.02"></a-plane><a-text value="JELAJAHI LOKASI" align="left" position="-0.93 0.69 0.01" width="1.55" color="#80583d"></a-text><a-entity class="clickable vr-gaze-button" position="0.94 0.68 0" gaze-action="action: locations"><a-plane class="clickable" width="0.3" height="0.3" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="×" align="center" position="0 0 0.012" width="0.24" color="#fff7ec"></a-text></a-entity>' + locations.map((loc, i) => {
+    const x = i % 2 === 0 ? -0.53 : 0.53;
+    const y = 0.43 - Math.floor(i / 2) * 0.36;
+    return `<a-entity class="clickable vr-gaze-button" position="${x} ${y} 0" gaze-action="action: location; value: ${i}"><a-plane class="clickable" width="1.0" height="0.31" material="shader: flat; src: #vr-button-surface; transparent: true" color="${i === currentIdx ? "#e5c49b" : "#ffffff"}"></a-plane><a-text value="${String(loc.id).padStart(2, "0")}  ${loc.short}" align="center" position="0 0 0.012" width="0.94" color="#fff8ef" wrap-count="20"></a-text></a-entity>`;
   }).join("");
 }
 function goToLocation(index) {
@@ -184,7 +192,7 @@ function openQuiz() {
   $("location-drawer").classList.add("is-hidden");
   $("vr-hud").setAttribute("visible", false);
   $("vr-score-panel").setAttribute("visible", false);
-  $("vr-quiz-panel").setAttribute("visible", false);
+  $("vr-quiz-panel").setAttribute("visible", selectedMode === "vr");
   $("quiz-container").classList.remove("is-hidden");
   $("score-container").classList.add("is-hidden");
   $("quiz-modal").classList.toggle("is-hidden", selectedMode === "vr");
@@ -215,9 +223,9 @@ function renderVRQuizQuestion(item) {
   $("vr-quiz-question").setAttribute("value", item.question);
   $("vr-quiz-feedback").setAttribute("value", "");
   $("vr-quiz-options").innerHTML = item.options.map((option, i) => {
-    const x = i % 2 === 0 ? -0.5 : 0.5;
-    const y = i < 2 ? 0.18 : -0.22;
-    return `<a-entity class="clickable vr-gaze-button" position="${x} ${y} 0" gaze-action="action: answer; value: ${i}"><a-plane class="clickable" width="0.94" height="0.34" color="#76523b" material="shader: flat"></a-plane><a-text value="${option}" align="center" position="0 0 0.012" width="0.88" color="#fff7ec" wrap-count="24"></a-text></a-entity>`;
+    const x = i % 2 === 0 ? -0.57 : 0.57;
+    const y = i < 2 ? 0.12 : -0.30;
+    return `<a-entity class="clickable vr-gaze-button" position="${x} ${y} 0" gaze-action="action: answer; value: ${i}"><a-plane class="clickable" width="1.06" height="0.36" material="shader: flat; src: #vr-button-surface; transparent: true"></a-plane><a-text value="${option}" align="center" position="0 0 0.012" width="1.0" color="#fff7ec" wrap-count="24"></a-text></a-entity>`;
   }).join("");
 }
 function chooseAnswer(i) {
@@ -250,7 +258,7 @@ function showFinalScore() {
   $("score-text").textContent = `Skor ${pct} / 100`;
   $("score-title").textContent = pct >= 80 ? "Pemandu Kayutangan" : pct >= 60 ? "Penjelajah Heritage" : "Terus jelajahi Kayutangan!";
   $("vr-quiz-panel").setAttribute("visible", false);
-  $("vr-score-panel").setAttribute("visible", false);
+  $("vr-score-panel").setAttribute("visible", selectedMode === "vr");
   $("vr-score-title").setAttribute("value", `Skor ${pct}/100 · ${$("score-title").textContent}`);
   if (selectedMode === "vr") $("quiz-modal").classList.add("is-hidden");
 }
@@ -258,7 +266,7 @@ function restartTour() {
   $("quiz-modal").classList.add("is-hidden");
   $("vr-quiz-panel").setAttribute("visible", false);
   $("vr-score-panel").setAttribute("visible", false);
-  $("vr-hud").setAttribute("visible", false);
+  $("vr-hud").setAttribute("visible", selectedMode === "vr");
   loadLocation(0);
 }
 function exitTour() {

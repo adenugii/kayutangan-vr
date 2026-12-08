@@ -132,8 +132,15 @@
         <p id="score-title" class="score-title">Penjelajah Heritage</p>
         <div class="score-actions">
           <button class="button button-primary" type="button" onclick="restartTour()">Ulangi tour</button
-          ><button class="button button-outline" type="button" onclick="exitTour()">Menu utama</button>
+          ><button class="button button-outline" type="button" onclick="openClosingPage()">Penutup</button>
         </div>
+      </article>
+      <article class="content-card closing-card is-hidden" id="closing-container">
+        <div class="card-kicker">PENUTUP</div>
+        <img class="closing-photo" src="assets/kayutangan.jpg" alt="Kampung Heritage Kayutangan" />
+        <h2>Terima kasih sudah menjelajahi Kayutangan.</h2>
+        <p class="closing-message">Ayo kunjungi dan jaga Kayutangan</p>
+        <button class="button button-primary" type="button" onclick="exitTour()">Kembali ke menu</button>
       </article>
     </section>
 
@@ -154,6 +161,7 @@
              ========================================================= -->
         <img id="img-arrow-prev" src="assets/ui/panah-sebelumnya.png" />
         <img id="img-arrow-next" src="assets/ui/panah-berikutnya.png" />
+        <img id="img-closing-gate" src="assets/kayutangan.jpg" />
       </a-assets>
 
       <a-sky id="sky-bg" color="#cbb89e" rotation="0 -90 0"></a-sky>

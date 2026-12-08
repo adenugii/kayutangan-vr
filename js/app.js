@@ -243,6 +243,7 @@ function openQuiz() {
   $("location-drawer").classList.add("is-hidden");
   $("quiz-container").classList.remove("is-hidden");
   $("score-container").classList.add("is-hidden");
+  $("closing-container").classList.add("is-hidden");
   $("quiz-modal").classList.toggle("is-hidden", isVR());
   renderQuizQuestion();
   if (isVR()) showVRPanel("quiz");
@@ -324,8 +325,16 @@ function showFinalScore() {
   }
 }
 
+function openClosingPage() {
+  $("score-container").classList.add("is-hidden");
+  $("closing-container").classList.remove("is-hidden");
+  $("quiz-modal").classList.toggle("is-hidden", isVR());
+  if (isVR()) showVRPanel("closing");
+}
+
 function restartTour() {
   $("quiz-modal").classList.add("is-hidden");
+  $("closing-container").classList.add("is-hidden");
   showVRPanel(null);
   loadLocation(0);
 }
@@ -333,6 +342,7 @@ function restartTour() {
 function exitTour() {
   stopAudio();
   $("quiz-modal").classList.add("is-hidden");
+  $("closing-container").classList.add("is-hidden");
   $("tour-ui").classList.add("is-hidden");
   $("info-modal").classList.add("is-hidden");
   $("location-drawer").classList.add("is-hidden");
@@ -481,7 +491,17 @@ function buildVRUI() {
   sTitle.id = "vr-score-title";
   scoreP.appendChild(sTitle);
   gazeButton(scoreP, null, { action: "restart", icon: "restart", label: "Ulangi", width: 0.66, height: 0.25, variant: "primary", textSize: 0.04 }, "-0.42 -0.38 0.012");
-  gazeButton(scoreP, null, { action: "exit-now", icon: "door", label: "Menu utama", width: 0.66, height: 0.25, variant: "light", textSize: 0.04 }, "0.42 -0.38 0.012");
+  gazeButton(scoreP, null, { action: "closing", icon: "next", label: "Penutup", width: 0.66, height: 0.25, variant: "light", textSize: 0.04 }, "0.42 -0.38 0.012");
+
+  // Halaman penutup dengan foto gerbang kampung dan ajakan pelestarian.
+  const closing = el("a-entity", { id: "vr-panel-closing", visible: "false", position: `0 0 ${-D}` }, panels);
+  el("a-entity", { "vr-card": "width: 2.08; height: 1.92; alpha: 0.99" }, closing);
+  const gatePhoto = makePlane(1.76, 0.88, "#img-closing-gate", 0.01);
+  gatePhoto.setAttribute("position", "0 0.40 0.01");
+  closing.appendChild(gatePhoto);
+  closing.appendChild(makeVRText("PENUTUP", { size: 0.038, maxWidth: 1.5, color: "#80583d", y: -0.17 }));
+  closing.appendChild(makeVRText("Ayo kunjungi dan jaga Kayutangan", { size: 0.052, maxWidth: 1.82, color: "#33271f", y: -0.43 }));
+  gazeButton(closing, null, { action: "exit-now", icon: "door", label: "Kembali ke menu", width: 1.18, height: 0.3, variant: "primary", textSize: 0.042 }, "0 -0.78 0.012");
 
   // Pesan singkat (mis. panorama belum ada)
   const toast = el("a-entity", { id: "vr-toast", visible: "false" }, hud);
@@ -566,7 +586,7 @@ function updateVRHud() {
 function showVRPanel(name) {
   if (!vrBuilt) return;
   vrPanel = name;
-  ["info", "locations", "quiz", "score"].forEach((n) => $(`vr-panel-${n}`).setAttribute("visible", n === name));
+  ["info", "locations", "quiz", "score", "closing"].forEach((n) => $(`vr-panel-${n}`).setAttribute("visible", n === name));
   const inVR = isVR();
   $("vr-hud").setAttribute("visible", inVR && !name);
   $("vr-panels").setAttribute("visible", inVR && !!name);
@@ -598,6 +618,7 @@ window.handleGazeAction = function (action, value) {
     case "next": nextLocation(); break;
     case "info": showVRPanel("info"); break;
     case "locations": renderVRLocationMenu(); showVRPanel("locations"); break;
+    case "closing": showVRPanel("closing"); break;
     case "close": showVRPanel(null); break;
     case "audio": toggleAudio(); break;
     case "pov": nextInteriorView(); break;
